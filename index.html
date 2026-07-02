@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanya Jain — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF7;
+    --bg-panel: #F1EFE9;
+    --ink: #22282A;
+    --ink-soft: #5B6567;
+    --route: #2C5F5A;
+    --route-soft: #DCEAE7;
+    --sand: #C9A66B;
+    --line: #DEDAD0;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  a{ color: inherit; }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    background: rgba(250,250,247,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+  .nav-inner{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-mark{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--route);
+  }
+  .nav-links{
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 14px;
+  }
+  .nav-links a{
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--route); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 72px;
+    position: relative;
+  }
+  .hero-eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--sand);
+    letter-spacing: 0.06em;
+    margin-bottom: 18px;
+  }
+  .hero-name{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(44px, 8vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .hero-tag{
+    max-width: 520px;
+    margin-top: 22px;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+  .hero-cta{
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-size: 14px;
+    padding: 11px 20px;
+    border-radius: 3px;
+    text-decoration: none;
+    display: inline-block;
+    border: 1px solid var(--route);
+    transition: all 0.2s ease;
+  }
+  .btn.primary{ background: var(--route); color: #fff; }
+  .btn.primary:hover{ background: #234a46; }
+  .btn.ghost{ color: var(--route); }
+  .btn.ghost:hover{ background: var(--route-soft); }
+
+  /* ---------- SECTION SCAFFOLD: itinerary style ---------- */
+  section{
+    padding: 64px 0;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .coord{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--sand);
+    white-space: nowrap;
+  }
+  .section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 30px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .avatar{
+    width: 168px;
+    height: 168px;
+    border-radius: 6px;
+    background:
+      radial-gradient(circle at 30% 20%, #EAF1EF 0%, var(--route-soft) 55%, var(--route) 140%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 52px;
+    color: var(--route);
+    border: 1px solid var(--line);
+  }
+  .about-text p{
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+  .about-text p + p{ margin-top: 14px; }
+  .about-text strong{ color: var(--ink); font-weight: 600; }
+
+  /* ---------- EDUCATION ---------- */
+  .timeline{
+    position: relative;
+    padding-left: 26px;
+    border-left: 1px dashed var(--sand);
+  }
+  .edu-item{ position: relative; padding-bottom: 6px; }
+  .edu-item::before{
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--route);
+    border: 2px solid var(--bg);
+    outline: 1px solid var(--route);
+  }
+  .edu-degree{ font-weight: 600; font-size: 17px; }
+  .edu-meta{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .skill-chip{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--bg-panel);
+    color: var(--ink);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+  .skill-chip:hover{ border-color: var(--route); transform: translateY(-2px); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .contact-box h3{
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    max-width: 320px;
+  }
+  .contact-links{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+  }
+  .contact-links a{
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .contact-links a:hover{ color: var(--route); }
+  .dot{ width:6px; height:6px; border-radius:50%; background: var(--sand); display:inline-block; }
+
+  footer{
+    text-align: center;
+    padding: 32px 0 48px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @media (max-width: 640px){
+    .about-grid{ grid-template-columns: 1fr; }
+    .avatar{ width: 96px; height: 96px; font-size: 32px; }
+    .nav-links{ gap: 16px; }
+    .contact-box{ flex-direction: column; align-items: flex-start; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--route); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="nav-mark">SJ / portfolio</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;">
+    <p class="hero-eyebrow">currently exploring · B.Tech, KIET Group of Institutions</p>
+    <h1 class="hero-name">Sanya Jain</h1>
+    <p class="hero-tag">Developer with a traveler's curiosity — I like discovering new places as much as I like discovering new stacks. Building things with HTML, CSS, Java, JavaScript &amp; React.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="#skills">See my skills</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <span class="coord">01 · ABOUT</span>
+      <h2 class="section-title">About me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="avatar">SJ</div>
+      <div class="about-text">
+        <p>I'm <strong>Sanya Jain</strong>, a B.Tech student at <strong>KIET Group of Institutions</strong>, currently in my 3rd year. I enjoy building for the web and figuring out how things work under the hood.</p>
+        <p>Outside of code, I'm drawn to <strong>traveling and exploring new things</strong> — new places, new ideas, new ways of solving problems. That same curiosity is what pulls me toward web development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="coord">02 · EDUCATION</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="timeline">
+      <div class="edu-item">
+        <div class="edu-degree">B.Tech — KIET Group of Institutions</div>
+        <div class="edu-meta">3rd Year · In Progress</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="coord">03 · SKILLS</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-row">
+      <span class="skill-chip">HTML</span>
+      <span class="skill-chip">CSS</span>
+      <span class="skill-chip">Java</span>
+      <span class="skill-chip">JavaScript</span>
+      <span class="skill-chip">React</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="coord">04 · CONTACT</span>
+      <h2 class="section-title">Get in touch</h2>
+    </div>
+    <div class="contact-box">
+      <h3>Open to internship opportunities &amp; collaborations.</h3>
+      <div class="contact-links">
+        <a href="mailto:jainsanyaa27@gmail.com"><span class="dot"></span>jainsanyaa27@gmail.com</a>
+        <a href="https://linkedin.com/in/jainsanyaa" target="_blank" rel="noopener"><span class="dot"></span>linkedin.com/in/jainsanyaa</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>designed &amp; built by Sanya Jain</footer>
+
+</body>
+</html>
